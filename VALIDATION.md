@@ -18,8 +18,8 @@
 
 ## Native package check
 
-A GitHub Actions workflow runs the standard native `R CMD check` after pushes to `main`. Consult the Actions tab for the current result; this file does not claim a native check result before the workflow has completed.
+A workflow is prepared in the release source archive, but it is not currently enabled in the public repository because the publishing credential lacks GitHub's `workflow` scope. No native `R CMD check` result is claimed. The included Base R and testthat suites are available for an independent native run.
 
 ## Data-protection review
 
-The public repository is limited to R source, documentation, tests, GitHub Actions, and fictional examples. Private input CSV files, Excel reports, result workbooks, customer lists, local demo outputs, and raw-data directories are excluded.
+The public repository is limited to R source, documentation, tests, and fictional examples. Private input CSV files, Excel reports, result workbooks, customer lists, local demo outputs, raw-data directories, and private validation reports are excluded.
