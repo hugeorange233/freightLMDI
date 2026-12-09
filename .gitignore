@@ -1,0 +1,17 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+*.tar.gz
+demo_results/
+raw_data/
+private_data/
+real_data/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+!inst/extdata/*.csv
+~$*
+.DS_Store
