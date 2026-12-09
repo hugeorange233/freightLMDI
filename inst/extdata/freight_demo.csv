@@ -1,0 +1,17 @@
+JOB_NO,ETD,TEU,利润,箱号,退关,代理简称,代理英文名,代理中文名,代理国家,销售部门
+J001,2025-10-05,1,100,C001,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J002,2025-10-06,2,-20,C002,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J003,2025-10-07,2,80,C003,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
+J004,2025-10-08,1,60,C004,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
+J005,2025-10-09,2,120,C005,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J006,2025-10-10,1,50,C006,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J007,2025-10-11,1,70,C007,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
+J008,2025-10-12,2,90,C008,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
+J009,2025-11-05,2,130,C009,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J010,2025-11-06,2,40,C010,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J011,2025-11-07,3,100,C011,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
+J012,2025-11-08,1,80,C012,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
+J013,2025-11-09,2,150,C013,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J014,2025-11-10,2,60,C014,NO,DEMO_A,Demo Alpha Logistics,演示甲,GR,D1
+J015,2025-11-11,1,90,C015,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
+J016,2025-11-12,3,110,C016,NO,DEMO_B,Demo Beta Forwarding,演示乙,IL,D2
