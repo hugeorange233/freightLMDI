@@ -1,16 +1,15 @@
 Package: freightLMDI
 Type: Package
-Title: Freight Contribution Analysis with Optional LMDI
-Version: 0.2.0
+Title: Freight Forwarding Performance and Portfolio Analytics
+Version: 0.3.0
 Authors@R: person("hugeorange233", role = c("aut", "cre"), email = "87253758+hugeorange233@users.noreply.github.com")
-Description: Base-R tools for freight operations analysis, led by additive
-    contribution analysis that remains valid for losses, sign changes, and
-    entering or exiting groups. Optional LMDI templates support explicit
-    scale-and-yield questions under positive multiplicative identities.
-    Includes observational period comparisons with a pooled two-proportion
-    z-test, Welch's two-sample t-test and Wilcoxon sensitivity analysis,
-    data-quality diagnostics, and broad SVIP candidate scoring. Accounting
-    decomposition and observational comparisons do not establish causality.
+Description: Base-R tools for freight forwarding operations and commercial
+    analysis. Calculates shipment, TEU and profitability KPIs, period
+    contribution, customer or lane mix and within-group yield effects,
+    top-N concentration, Herfindahl-Hirschman Index, and LMDI templates.
+    Includes data-quality diagnostics, period statistical comparisons,
+    and SVIP candidate scoring. Supports configurable field mappings and
+    grouping by customer, lane, department, or other business dimensions.
 License: MIT + file LICENSE
 URL: https://github.com/hugeorange233/freightLMDI
 BugReports: https://github.com/hugeorange233/freightLMDI/issues

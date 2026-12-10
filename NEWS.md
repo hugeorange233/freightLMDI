@@ -1,10 +1,17 @@
+# freightLMDI 0.3.0
+
+- Added `freight_mix()` for customer, lane, and department portfolio analysis. It separates changes in profit per TEU into TEU-share mix effects and within-group yield effects.
+- Added `freight_concentration()` with group shares, ranks, top-N share, HHI, and effective group count.
+- Added `profit_per_job` to `freight_aggregate()` output.
+- Added tests for mix reconciliation, entering and exiting portfolio groups, and concentration metrics.
+- Rewrote package documentation around freight KPIs, formulas, and executable workflows.
+
 # freightLMDI 0.2.0
 
-- Added `freight_contribution()` as the default additive business diagnostic.
-- Additive contributions support losses, sign changes, new groups, and exited groups without imposing a product identity.
-- Changed `freight_lmdi(model = "profit")` to the simpler two-factor identity `profit = TEU * profit per TEU`.
-- Moved the former three-factor template to `freight_lmdi(model = "profit_three_factor")` and labelled it as a method demonstration, not independent causal drivers.
-- Expanded tests and real-data validation; real data remains excluded from the public repository.
+- Added `freight_contribution()` for period changes by business group.
+- Added support for losses, sign changes, new groups, and exited groups.
+- Added two-factor profit and TEU templates in `freight_lmdi()`.
+- Expanded tests and private-data validation; private data remains excluded from the public repository.
 
 # freightLMDI 0.1.0
 
