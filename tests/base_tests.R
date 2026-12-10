@@ -24,7 +24,7 @@ demo <- data.frame(
 v <- freight_validate(demo)
 stopifnot(nrow(v) >= 8)
 a <- freight_aggregate(demo, group = "销售部门", unit = "month")
-stopifnot(nrow(a) == 4, all(a$job_count == 4))
+stopifnot(nrow(a) == 4, all(a$job_count == 4), all(is.finite(a$profit_per_job)))
 
 fc <- freight_contribution(demo, c("2025-10", "2025-11"), group = "销售部门")
 stopifnot(nrow(fc$contributions) == 2, fc$summary$delta == 210,
@@ -52,6 +52,21 @@ stopifnot(nrow(fl$contributions) == 4, all(fl$totals$status == "ok"),
           all(fl$contributions$factor %in% c("teu", "profit_per_teu")))
 legacy <- freight_lmdi(demo, c("2025-10", "2025-11"), model = "profit_three_factor", group = "销售部门")
 stopifnot(nrow(legacy$contributions) == 6)
+
+mix <- freight_mix(demo, c("2025-10", "2025-11"), group = "销售部门")
+stopifnot(nrow(mix$groups) == 2, abs(mix$summary$residual) < 1e-10,
+          abs(sum(mix$groups$total_effect) - mix$summary$delta) < 1e-10)
+mix_change <- freight_mix(changed, c("2025-10", "2025-11"), group = "销售部门")
+stopifnot(any(mix_change$groups$status == "new_group"),
+          any(mix_change$groups$status == "exited_group"),
+          abs(mix_change$summary$residual) < 1e-10)
+
+concentration <- freight_concentration(demo, group = "销售部门", unit = "all")
+stopifnot(nrow(concentration$summary) == 1,
+          abs(sum(concentration$groups$share) - 1) < 1e-10,
+          abs(concentration$summary$hhi - 0.5) < 1e-10,
+          abs(concentration$summary$top_n_share - 1) < 1e-10,
+          abs(concentration$summary$effective_group_count - 2) < 1e-10)
 
 sv <- freight_svip(demo, customer = "代理简称")
 stopifnot(nrow(sv) == 2, all(is.finite(sv$composite_score)))

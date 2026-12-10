@@ -23,6 +23,11 @@ run_demo <- function(input, output_dir = "demo_results") {
   tests_all <- compare_periods(d, compare)
   tests_dept <- compare_periods(d, compare, group = "销售部门")
   svip <- freight_svip(d, customer = "代理简称", start = "2025-01-01", end = "2025-12-31", top_n = 100)
+  mix_dept <- freight_mix(d, compare, group = "销售部门")
+  customer_concentration <- freight_concentration(
+    d, group = "代理简称", metric = "teu", unit = "all",
+    start = "2025-01-01", end = "2025-12-31", top_n = 10
+  )
 
   write_one <- function(x, name) {
     utils::write.csv(x, file.path(output_dir, name), row.names = FALSE, na = "", fileEncoding = "UTF-8")
@@ -60,11 +65,16 @@ run_demo <- function(input, output_dir = "demo_results") {
               "Additive group contribution", "Two-factor scale-yield LMDI",
               "2025 full year", "Observational accounting analysis; no causal claim")
   ), "15_run_metadata.csv")
+  write_one(mix_dept$groups, "16_department_mix_effects.csv")
+  write_one(mix_dept$summary, "17_department_mix_summary.csv")
+  write_one(customer_concentration$groups, "18_customer_teu_concentration_groups.csv")
+  write_one(customer_concentration$summary, "19_customer_teu_concentration_summary.csv")
   invisible(list(
     profit_all = profit_all, profit_dept = profit_dept,
     teu_all = teu_all, teu_dept = teu_dept,
     profit_yield_all = profit_yield_all, profit_yield_dept = profit_yield_dept,
     teu_lmdi_all = teu_lmdi_all, teu_lmdi_dept = teu_lmdi_dept,
-    tests_all = tests_all, tests_dept = tests_dept, svip = svip
+    tests_all = tests_all, tests_dept = tests_dept, svip = svip,
+    mix_dept = mix_dept, customer_concentration = customer_concentration
   ))
 }
