@@ -83,6 +83,7 @@ freight_aggregate <- function(data, group = NULL, columns = NULL, start = NULL, 
     out$teu <- teu_sum
     out$profit <- profit_sum
     out$teu_per_job <- teu_sum / jobs
+    out$profit_per_job <- profit_sum / jobs
     out$profit_per_teu <- profit_sum / teu_sum
     out$negative_profit_jobs <- sum(x$.profit < 0, na.rm = TRUE)
     out$negative_profit_rate <- sum(x$.profit < 0, na.rm = TRUE) / jobs

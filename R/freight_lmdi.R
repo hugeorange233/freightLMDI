@@ -1,10 +1,8 @@
-#' Optional LMDI templates for freight operations
+#' LMDI templates for freight volume and profitability
 #'
-#' model="profit": profit = TEU * profit per TEU (the default business view).
+#' model="profit": profit = TEU * profit per TEU.
 #' model="teu": TEU = jobs * TEU per job.
-#' model="profit_three_factor": a method demonstration using jobs, TEU per job,
-#' and profit per TEU. The three-factor identity is definitional and should not
-#' be interpreted as three independent causal drivers.
+#' model="profit_three_factor": profit = jobs * TEU per job * profit per TEU.
 #' @export
 freight_lmdi <- function(data, compare,
                          model = c("profit", "teu", "profit_three_factor"),
@@ -34,7 +32,7 @@ freight_lmdi <- function(data, compare,
     label <- x[1, groups, drop = FALSE]
     rownames(label) <- NULL
     p0 <- x[x$period == compare[1], , drop = FALSE]
-    p1 <- x[x$period == compare[2], , drop = FALSE]
+    p1 <- x[x$period == compare[2L], , drop = FALSE]
     status <- if (!nrow(p0)) "new_group" else if (!nrow(p1)) "exited_group" else "ok"
     target <- if (model == "teu") "teu" else "profit"
 
@@ -105,10 +103,7 @@ freight_lmdi <- function(data, compare,
     exclusions = attr(agg, "exclusions"),
     metadata = list(
       compare = compare, model = model, group = group, unit = unit,
-      interpretation = paste(
-        "Optional accounting decomposition under a selected multiplicative identity.",
-        "Factors are not independent causal drivers; use additive contribution first."
-      )
+      identity = "Selected freight KPI identity"
     )
   )
   class(out) <- "freight_lmdi_result"

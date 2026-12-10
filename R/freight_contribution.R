@@ -1,8 +1,7 @@
-#' Additive contribution analysis for freight operations
+#' Calculate freight KPI changes by business group
 #'
-#' This is the default business diagnostic: total change equals the sum of
-#' group changes. It does not require a multiplicative identity and remains
-#' valid for losses, sign changes, new groups, and exited groups.
+#' Use departments, customers, lanes, or other grouping fields to compare two
+#' periods. Returns group changes, contribution shares, and entry/exit status.
 #' @export
 freight_contribution <- function(data, compare, group = NULL,
                                  metric = c("profit", "teu", "job_count"),
@@ -34,7 +33,7 @@ freight_contribution <- function(data, compare, group = NULL,
     label <- x[1, groups, drop = FALSE]
     rownames(label) <- NULL
     p0 <- x[x$period == compare[1], , drop = FALSE]
-    p1 <- x[x$period == compare[2], , drop = FALSE]
+    p1 <- x[x$period == compare[2L], , drop = FALSE]
     observed0 <- nrow(p0) == 1L
     observed1 <- nrow(p1) == 1L
     value0 <- if (observed0) p0[[metric]][1] else 0
@@ -80,11 +79,7 @@ freight_contribution <- function(data, compare, group = NULL,
     exclusions = attr(agg, "exclusions"),
     metadata = list(
       compare = compare, metric = metric, group = group, unit = unit,
-      identity = "Total change = sum of group changes",
-      interpretation = paste(
-        "Additive accounting contribution, not causal attribution.",
-        "New and exited groups use zero for the unobserved period;"
-      )
+      identity = "Total change = sum of group changes"
     )
   )
   class(out) <- "freight_contribution_result"
